@@ -1,0 +1,88 @@
+rules_version = '2';
+
+/// Firebase Storage Security Rules for CaloCam
+/// 
+/// These rules ensure that:
+/// 1. Users can only access their own files
+/// 2. Authentication is required for all operations
+/// 3. File size and type validation
+/// 
+/// **Storage Structure:**
+/// - users/{userId}/food_images/{imageId}
+/// - users/{userId}/profile/{imageId}
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ==================== HELPER FUNCTIONS ====================
+    
+    /// Check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    /// Check if user is accessing their own files
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    /// Validate image file
+    function isValidImage() {
+      return request.resource.size < 5 * 1024 * 1024 // Max 5MB
+        && request.resource.contentType.matches('image/.*'); // Must be image
+    }
+    
+    // ==================== USER FILES ====================
+    
+    match /users/{userId}/{allPaths=**} {
+      // Allow user to read their own files
+      allow read: if isOwner(userId);
+      
+      // Allow user to upload files (with validation)
+      allow write: if isOwner(userId) && isValidImage();
+      
+      // Allow user to delete their own files
+      allow delete: if isOwner(userId);
+    }
+    
+    // ==================== FOOD IMAGES ====================
+    
+    match /users/{userId}/food_images/{imageId} {
+      // Allow user to read their own food images
+      allow read: if isOwner(userId);
+      
+      // Allow user to upload food images (with validation)
+      allow create: if isOwner(userId) && isValidImage();
+      
+      // Allow user to update food images
+      allow update: if isOwner(userId) && isValidImage();
+      
+      // Allow user to delete food images
+      allow delete: if isOwner(userId);
+    }
+    
+    // ==================== PROFILE IMAGES ====================
+    
+    match /users/{userId}/profile/{imageId} {
+      // Allow user to read their own profile images
+      allow read: if isOwner(userId);
+      
+      // Allow user to upload profile images (with validation)
+      allow create: if isOwner(userId) && isValidImage();
+      
+      // Allow user to update profile images
+      allow update: if isOwner(userId) && isValidImage();
+      
+      // Allow user to delete profile images
+      allow delete: if isOwner(userId);
+    }
+    
+    // ==================== DENY ALL OTHER ACCESS ====================
+    
+    /// Block access to any other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

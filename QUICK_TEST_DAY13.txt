@@ -1,0 +1,119 @@
+==============================================
+  🧪 QUICK TEST GUIDE - DAY 13
+==============================================
+
+📋 7 CHỨC NĂNG MỚI:
+1. ✨ Animations
+2. 💫 Skeleton Loading
+3. 🎨 Empty States
+4. ⚠️ Error Messages
+5. 🔄 Pull-to-Refresh
+6. ♿ Accessibility
+7. 🌙 Dark Mode
+
+==============================================
+  TEST NHANH (5 PHÚT)
+==============================================
+
+✅ BƯỚC 1: Test Skeleton Loading
+   - Kill app → Mở lại
+   - Xem có skeleton với shimmer không?
+
+✅ BƯỚC 2: Test Animations
+   - Home → "Gần đây"
+   - Các items fade-in từ trên xuống?
+
+✅ BƯỚC 3: Test Empty State
+   - Xóa hết meals
+   - Home → Xem icon + button đẹp không?
+
+✅ BƯỚC 4: Test Dark Mode
+   - Settings → Display → Dark theme
+   - App chuyển sang nền đen?
+
+✅ BƯỚC 5: Test Pull-to-Refresh
+   - Home → Kéo xuống → Thả
+   - Loading circle + refresh data?
+
+==============================================
+  TEST ĐẦY ĐỦ (15 PHÚT)
+==============================================
+
+1️⃣ ANIMATIONS (2 phút)
+   • Home → "Xem tất cả" (slide transition)
+   • Recent meals (stagger animation)
+   • Empty state icon (scale animation)
+
+2️⃣ SKELETON LOADING (2 phút)
+   • Home loading (5 skeleton types)
+   • History loading (8 meal skeletons)
+   • Shimmer effect chạy liên tục
+
+3️⃣ EMPTY STATES (3 phút)
+   • No meals (Home)
+   • Search empty (History: "asdfghjkl123")
+   • No history (fresh install)
+
+4️⃣ ERROR MESSAGES (2 phút)
+   • Add meal → Success SnackBar (xanh)
+   • Delete meal → Confirmation dialog
+   • Test Error SnackBar (nếu có lỗi)
+
+5️⃣ PULL-TO-REFRESH (1 phút)
+   • Home → Pull down → Data reload
+
+6️⃣ ACCESSIBILITY (3 phút)
+   • Large text (Settings → Font size → Largest)
+   • Tap các buttons nhỏ (min 44x44)
+   • (Optional: TalkBack/VoiceOver)
+
+7️⃣ DARK MODE (2 phút)
+   • Bật Dark Mode (System settings)
+   • Check tất cả screens
+   • Kill app → Mở lại (persistence)
+
+==============================================
+  CHECKLIST
+==============================================
+
+[ ] Skeleton có shimmer
+[ ] Animations mượt
+[ ] Empty states đẹp
+[ ] SnackBars màu đúng
+[ ] Pull-to-refresh works
+[ ] Large text OK
+[ ] Dark mode all screens
+[ ] Theme persistence
+
+==============================================
+  COMMON ISSUES
+==============================================
+
+❌ Skeleton không shimmer?
+   → Restart app
+
+❌ Animations giật?
+   → Test release build: flutter run --release
+
+❌ Dark mode không lưu?
+   → Check console logs
+
+==============================================
+  CHẠY APP
+==============================================
+
+Debug mode:
+   flutter run
+
+Release mode (mượt hơn):
+   flutter run --release
+
+Clean build (nếu lỗi):
+   flutter clean
+   flutter pub get
+   flutter run
+
+==============================================
+✅ HOÀN THÀNH - READY FOR DAY 14! 🚀
+==============================================
+
